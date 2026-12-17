@@ -137,6 +137,8 @@ npm run dev
 
 If npm skipped Electron's download, run `node node_modules/electron/install.js` once.
 
+Want to change something? Read the [contributing guide](CONTRIBUTING.md) first.
+
 <details>
 <summary><b>How the code is organized</b></summary>
 <br>
@@ -178,7 +180,7 @@ Margin is made by one person. If it saves you time, you can support its developm
 
 <a href="https://ko-fi.com/lotfi_"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
 
-Found a bug or have an idea? [Open an issue](https://github.com/Lotfi-2007/margin/issues). Found a security problem? Please [report it privately](SECURITY.md).
+Found a bug or have an idea? [Open an issue](https://github.com/Lotfi-2007/margin/issues/new/choose). Found a security problem? Please [report it privately](SECURITY.md).
 
 ## Credits
 

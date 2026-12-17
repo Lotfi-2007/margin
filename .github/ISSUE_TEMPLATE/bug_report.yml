@@ -1,0 +1,99 @@
+name: Bug report
+description: Something in Margin doesn't work the way it should
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Issues are public.** Remove API keys, private messages and other personal details from your text, screenshots and logs. For a security problem, please [report it privately](https://github.com/Lotfi-2007/margin/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do or say, what did Margin do, and what did you expect instead?
+      placeholder: I said "maximize the window" in live mode. Margin circled the window instead of maximizing it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. Ask "..."
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part of Margin?
+      options:
+        - Live mode
+        - Talking with the talk keys
+        - Answers and drawings
+        - 3D figures
+        - Marks on the screen
+        - Agents (tasks on the PC)
+        - Notch
+        - Read aloud
+        - Skills
+        - Settings, keys or first run
+        - Installing or updating
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Margin version
+      description: You can find it in Settings > About.
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which download?
+      options:
+        - Setup (installed)
+        - Portable
+        - Built from the source code
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win+R and type winver.
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, log or anything else
+      description: |
+        If Margin crashed or showed an error, the end of `margin.log` helps a lot. Setup version: press Win+R and open `%APPDATA%\Margin`. Portable version: look in the `Margin Data` folder next to the exe. Read it through for personal details before you paste it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked for an existing issue about this.
+          required: true
+        - label: I removed API keys and personal details.
+          required: true
