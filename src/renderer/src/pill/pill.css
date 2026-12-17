@@ -1,0 +1,31 @@
+/* The pill window: transparent, holding the notch and (in the "Separate" layout) the menu card under it. */
+.pill-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--m-font);
+  overflow: hidden;
+}
+
+/* The separate menu card drops out of the notch, and fades back up when it closes. */
+.pill-card {
+  margin-top: 0;
+  transform-origin: top center;
+  animation: pill-card-in 260ms var(--m-ease);
+}
+.pill-card.is-leaving {
+  animation: pill-card-out 160ms var(--m-ease) forwards;
+}
+@keyframes pill-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+@keyframes pill-card-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}

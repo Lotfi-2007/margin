@@ -1,0 +1,537 @@
+/* First-run setup: a step rail on the left, one page at a time on the right. */
+.onb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: var(--m-bg);
+  color: var(--m-text);
+  font: var(--m-text-body);
+  transition: opacity 320ms var(--m-ease), transform 360ms var(--m-ease);
+}
+.onb.is-leaving {
+  opacity: 0;
+  transform: scale(0.985);
+}
+.onb-rail {
+  width: 232px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 18px 22px;
+  border-right: 1px solid var(--m-border);
+  background: var(--m-surface);
+}
+.onb-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  font: 600 16px/22px var(--m-font);
+}
+.onb-brand__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  box-shadow: 0 0 0 4px var(--m-accent-tint);
+}
+.onb-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.onb-step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px;
+  border: none;
+  border-radius: var(--m-radius-sm);
+  background: none;
+  color: var(--m-text-2);
+  font: 500 13.5px/20px var(--m-font);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--m-dur-fast) var(--m-ease), color var(--m-dur-fast) var(--m-ease);
+}
+.onb-step:hover:not(:disabled) {
+  background: var(--m-hover);
+}
+.onb-step:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.onb-step.is-current {
+  background: var(--m-accent-tint);
+  color: var(--m-accent-text);
+}
+.onb-step__num {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--m-border-strong);
+  font: 600 11px/1 var(--m-font);
+  color: var(--m-text-3);
+  transition: background var(--m-dur-base) var(--m-ease), border-color var(--m-dur-base) var(--m-ease), color var(--m-dur-base) var(--m-ease), transform var(--m-dur-slow) var(--m-ease-overshoot);
+}
+.onb-step.is-current .onb-step__num {
+  border-color: var(--m-accent);
+  background: var(--m-accent);
+  color: var(--m-on-accent);
+  transform: scale(1.08);
+}
+.onb-step.is-done:not(.is-current) .onb-step__num {
+  border-color: var(--m-success);
+  background: var(--m-success);
+  color: #fff;
+}
+.onb-rail__foot {
+  margin-top: auto;
+  padding: 0 8px;
+  font: var(--m-text-caption);
+  font-weight: 400;
+  color: var(--m-text-3);
+}
+
+.onb-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.onb-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 44px 56px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+  animation: onb-in 420ms var(--m-ease) backwards;
+}
+.onb-page.from-left {
+  animation-name: onb-in-left;
+}
+@keyframes onb-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes onb-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+.onb-page > * {
+  animation: onb-rise 420ms var(--m-ease) backwards;
+}
+.onb-page > :nth-child(2) {
+  animation-delay: 50ms;
+}
+.onb-page > :nth-child(3) {
+  animation-delay: 100ms;
+}
+.onb-page > :nth-child(4) {
+  animation-delay: 150ms;
+}
+.onb-page > :nth-child(5) {
+  animation-delay: 200ms;
+}
+@keyframes onb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.onb h1 {
+  margin: 0;
+  font: var(--m-text-display);
+  letter-spacing: -0.01em;
+}
+.onb-eyebrow {
+  font: 600 11.5px/16px var(--m-font);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--m-accent-text);
+}
+.onb-lead {
+  margin: 0;
+  font: 400 15px/23px var(--m-font);
+  color: var(--m-text-2);
+  max-width: 560px;
+}
+
+/* Hand-drawn lines draw themselves in. */
+.onb-ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: onb-draw 700ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+.onb-ink.is-slow {
+  animation-duration: 1300ms;
+  animation-delay: 350ms;
+}
+.onb-ink.is-late {
+  animation-duration: 300ms;
+  animation-delay: 1600ms;
+}
+@keyframes onb-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.onb-hero {
+  position: relative;
+  height: 150px;
+  margin: -8px 0 6px;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-paper) radial-gradient(color-mix(in srgb, var(--m-text) 12%, transparent) 1px, transparent 1px) 0 0 / 14px 14px;
+  border: 1px solid var(--m-border);
+  overflow: hidden;
+}
+.onb-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px 9px;
+  border-radius: 0 0 14px 14px;
+  background: var(--m-notch);
+  color: var(--m-notch-ink);
+  font: 500 13px/18px var(--m-font);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  animation: onb-drop 620ms var(--m-ease-overshoot) 120ms backwards;
+}
+@keyframes onb-drop {
+  from {
+    transform: translateY(-110%);
+  }
+}
+.onb-notch__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  animation: onb-pulse 2.4s ease-in-out 900ms infinite;
+}
+@keyframes onb-pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--m-accent) 25%, transparent);
+  }
+}
+.onb-scribble {
+  position: absolute;
+  inset: 22px 30px 8px;
+  width: calc(100% - 60px);
+  height: calc(100% - 30px);
+  fill: none;
+  stroke: var(--m-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Three sketchbook pages pinned to the board: they drop in and settle at a slight tilt, the pin pops in, then
+   the drawing inks itself. Hover lifts a page and straightens it. */
+.onb-sheets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 14px;
+  padding: 0 2px;
+}
+.onb-sheet {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 10px 14px 21px;
+  border-radius: 2px 3px 3px 2px;
+  color: #2b2b2b;
+  /* Ruled page with a red margin line. */
+  background:
+    linear-gradient(90deg, transparent 13px, rgba(196, 84, 60, 0.28) 13px 14px, transparent 14px),
+    repeating-linear-gradient(180deg, transparent 0 19px, rgba(92, 120, 160, 0.16) 19px 20px),
+    #fffdf6;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 10px 22px -8px rgba(70, 45, 20, 0.32);
+  rotate: var(--tilt);
+  transition: rotate 360ms var(--m-ease-overshoot), translate 360ms var(--m-ease-overshoot), box-shadow 360ms var(--m-ease);
+  animation: onb-sheet-in 620ms var(--m-ease-overshoot) var(--d) backwards;
+}
+.onb-sheet:hover {
+  rotate: 0deg;
+  translate: 0 -4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 18px 30px -10px rgba(70, 45, 20, 0.38);
+}
+@keyframes onb-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    rotate: calc(var(--tilt) * -3);
+  }
+}
+.onb-pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #f4b69e 0 18%, var(--m-accent) 46%, #5e2412 100%);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(0, 0, 0, 0.15);
+  animation: onb-pin 340ms var(--m-ease-overshoot) calc(var(--d) + 360ms) backwards;
+}
+@keyframes onb-pin {
+  from {
+    opacity: 0;
+    transform: scale(1.8) translateY(-6px);
+  }
+}
+.onb-doodle {
+  width: 100%;
+  height: 76px;
+  fill: none;
+  stroke: #2b2b2b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.onb-doodle .is-accent {
+  stroke: var(--m-accent);
+  stroke-width: 2.2;
+}
+.onb-sheet figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.onb-sheet b {
+  font: 700 21px/25px var(--m-font-hand);
+  white-space: nowrap;
+  color: #2b2b2b;
+}
+.onb-sheet figcaption span {
+  font: 400 12.5px/18px var(--m-font);
+  color: #5f5a51;
+}
+
+.onb-how {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.onb-how li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: var(--m-text-small);
+  color: var(--m-text-2);
+  min-height: 28px;
+}
+.onb-how li > span {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--m-hover);
+  font: 600 11px/1 var(--m-font);
+  color: var(--m-text-2);
+}
+.onb-how b {
+  color: var(--m-text);
+  font-weight: 600;
+}
+.onb-keybox {
+  padding: 14px 16px;
+  border-radius: var(--m-radius-lg);
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+}
+.onb-note {
+  margin: 0;
+  font: var(--m-text-small);
+  color: var(--m-text-3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.onb-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--m-border-strong);
+  border-bottom-width: 3px;
+  background: var(--m-surface);
+  color: var(--m-text);
+  font: 600 11.5px/1 var(--m-font);
+  transition: transform 140ms var(--m-ease), border-bottom-width 140ms var(--m-ease), background 140ms var(--m-ease);
+}
+.onb-keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-paper);
+  border: 1px solid var(--m-border);
+}
+.onb-keys .onb-key {
+  height: 44px;
+  min-width: 70px;
+  font-size: 15px;
+  border-radius: 10px;
+  border-bottom-width: 5px;
+}
+.onb-keys .onb-key.is-pressed {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+  background: var(--m-accent-tint);
+  border-color: var(--m-accent);
+  color: var(--m-accent-text);
+}
+.onb-plus {
+  font: 500 18px/1 var(--m-font);
+  color: var(--m-text-3);
+}
+.onb-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  margin-left: 14px;
+  opacity: 0.25;
+  transition: opacity 200ms var(--m-ease);
+}
+.onb-wave.is-on {
+  opacity: 1;
+}
+.onb-wave i {
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--m-accent);
+}
+.onb-wave.is-on i {
+  animation: onb-bar 600ms ease-in-out infinite alternate;
+}
+@keyframes onb-bar {
+  to {
+    height: 34px;
+  }
+}
+
+.onb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 16px;
+  border-radius: var(--m-radius-lg);
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+}
+.onb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  font: 500 13.5px/20px var(--m-font);
+}
+.onb-row + .onb-row {
+  border-top: 1px solid var(--m-border);
+}
+.onb-row.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.onb-demo {
+  height: 200px;
+  border-radius: var(--m-radius-lg);
+  border: 1px solid var(--m-border);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.onb-tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.onb-try {
+  padding: 5px 11px;
+  border-radius: var(--m-radius-full);
+  background: var(--m-surface);
+  border: 1px solid var(--m-border);
+  font: var(--m-text-small);
+  color: var(--m-text-2);
+  animation: onb-rise 380ms var(--m-ease) backwards;
+}
+.onb-warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--m-radius-sm);
+  background: var(--m-warning-tint);
+  color: var(--m-warning);
+  font: var(--m-text-small);
+}
+
+.onb-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 56px 22px;
+  border-top: 1px solid var(--m-border);
+}
+.onb-progress {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--m-hover);
+  overflow: hidden;
+}
+.onb-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--m-accent);
+  transition: width 480ms var(--m-ease);
+}
+.onb-actions {
+  display: flex;
+  gap: 8px;
+}
+/* Reduced motion: the looping pulse and voice bars hold still; everything else keeps its normal calm timing. */
+@media (prefers-reduced-motion: reduce) {
+  .onb-notch__dot,
+  .onb-wave.is-on i {
+    animation: none !important;
+  }
+}

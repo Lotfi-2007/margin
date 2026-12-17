@@ -1,0 +1,720 @@
+/* The notch (redesign step 2). Always dark, in light and dark schemes. Colors from ui/tokens.css. */
+.notch,
+.nf-preview {
+  --notch-accent: #e58b68;
+  --notch-success: #6bc28e;
+  --notch-warning: #e6b35c;
+  --notch-danger: #f2867e;
+  --notch-info: #8fb0de;
+}
+:root[data-accent='ochre'] :is(.notch, .nf-preview) {
+  --notch-accent: #e0a24c;
+}
+:root[data-accent='blue'] :is(.notch, .nf-preview) {
+  --notch-accent: #8fb0de;
+}
+
+.notch-fallback {
+  height: 30px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 0 0 16px 16px;
+  width: auto;
+}
+
+/* A larger invisible area around the notch, so the thin handle is easy to hover. */
+.notch-hit {
+  display: flex;
+  justify-content: center;
+  padding: 0 28px 10px;
+  flex: none;
+}
+.notch-hit.is-mini {
+  padding: 0 40px 18px;
+}
+
+.notch {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  background: var(--m-notch);
+  color: var(--m-notch-ink);
+  font: 500 12.5px/18px var(--m-font);
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  outline: none;
+  transition:
+    width 380ms var(--m-ease-overshoot),
+    height 380ms var(--m-ease-overshoot),
+    border-radius 300ms var(--m-ease),
+    box-shadow 240ms var(--m-ease),
+    margin-top 300ms var(--m-ease);
+}
+.notch--attached {
+  margin-top: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.notch--floating {
+  margin-top: 8px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.notch:hover {
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.34),
+    0 0 0 1px color-mix(in srgb, var(--notch-accent) 30%, transparent);
+}
+.notch.is-glowing {
+  animation: n-glow 1.6s ease-in-out infinite;
+}
+@keyframes n-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--notch-accent) 50%, transparent),
+      0 6px 20px color-mix(in srgb, var(--notch-accent) 25%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--notch-accent) 90%, transparent),
+      0 6px 28px color-mix(in srgb, var(--notch-accent) 55%, transparent);
+  }
+}
+
+/* Growing into the menu or Settings: a longer, smoother morph without overshoot, so big panels don't wobble. */
+.notch.is-panel {
+  cursor: default;
+  transition:
+    width 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 360ms var(--m-ease),
+    margin-top 300ms var(--m-ease),
+    background-color 300ms var(--m-ease);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+/* With the light theme, the notch turns light as it grows into the menu or Settings (shoulders included, since they
+   paint with --m-notch); at rest it stays black. */
+:root[data-scheme='light'] .notch.is-panel {
+  --m-notch: var(--m-bg);
+  --m-notch-ink: var(--m-text);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--m-border);
+}
+:root[data-scheme='light'] .notch__panel.is-settings .notch__panel-body {
+  border-top-color: var(--m-border);
+}
+.notch--floating.is-panel {
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+/* Shrinking to the handle and back. */
+.notch.is-mini {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition:
+    width 320ms var(--m-ease),
+    height 320ms var(--m-ease),
+    border-radius 320ms var(--m-ease),
+    margin-top 300ms var(--m-ease);
+}
+.notch--floating.is-mini {
+  margin-top: 6px;
+}
+.notch.is-mini .notch__shoulder {
+  transform: scale(0.5);
+}
+.notch__clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.notch__inner.is-hidden {
+  opacity: 0;
+}
+.notch__panel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  transition: opacity 160ms var(--m-ease);
+}
+.notch__panel.is-leaving {
+  opacity: 0;
+}
+.notch__panel-head {
+  height: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--m-notch-ink);
+  font: 500 12.5px/1 var(--m-font);
+  cursor: pointer;
+  animation: n-in 240ms var(--m-ease) 60ms both;
+}
+.notch__panel-head:hover span {
+  opacity: 0.8;
+}
+.notch__panel-body {
+  min-height: 0;
+}
+.notch__panel.is-settings .notch__panel-body {
+  border-top: 1px solid rgba(244, 239, 226, 0.08);
+  animation: n-fade 320ms var(--m-ease) 140ms both;
+}
+@keyframes n-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Concave shoulders that blend the attached notch into the top edge. */
+.notch__shoulder {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  transition: transform 320ms var(--m-ease);
+}
+.notch__shoulder.is-left {
+  transform-origin: top right;
+}
+.notch__shoulder.is-right {
+  transform-origin: top left;
+}
+.notch__shoulder.is-left {
+  left: -10px;
+  transform-origin: top right;
+  background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--m-notch) 10px);
+}
+.notch__shoulder.is-right {
+  right: -10px;
+  background: radial-gradient(circle at 100% 100%, transparent 9.5px, var(--m-notch) 10px);
+}
+
+/* Content is measured at its natural size; the shape animates to fit it. */
+.notch__inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 372px;
+}
+.notch__view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: n-in 240ms var(--m-ease);
+}
+.notch__view.is-center {
+  align-items: center;
+}
+@keyframes n-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.n-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.n-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.n-sub {
+  color: rgba(244, 239, 226, 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  font-variant-numeric: tabular-nums;
+}
+.n-trailing {
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
+}
+.n-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--notch-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--notch-accent) 22%, transparent);
+}
+.n-keys {
+  display: flex;
+  gap: 4px;
+}
+.n-kbd {
+  font: 500 11px/1 var(--m-font);
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: rgba(244, 239, 226, 0.12);
+  color: rgba(244, 239, 226, 0.88);
+}
+.n-transcript {
+  margin: 0;
+  width: 344px;
+  font: 400 13.5px/1.35 var(--m-font);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.n-transcript.is-hint {
+  width: auto;
+  font-size: 12px;
+  color: rgba(244, 239, 226, 0.6);
+}
+
+/* Indicators */
+/* Live mode: the microphone is open. */
+.n-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex: none;
+}
+.n-mic__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--notch-danger);
+  transition: transform 90ms linear;
+}
+.n-livebtns {
+  display: inline-flex;
+  gap: 6px;
+  margin-inline-start: 6px;
+}
+.n-level,
+.n-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  flex: none;
+}
+.n-level span,
+.n-bars span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--notch-accent);
+}
+.n-level span {
+  transition: height 90ms linear;
+}
+.n-bars span {
+  height: 12px;
+  transform-origin: center;
+  animation: n-bar 0.9s ease-in-out infinite;
+}
+.n-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.n-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes n-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.n-spin {
+  flex: none;
+  animation: n-spin 0.9s linear infinite;
+}
+@keyframes n-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Buttons inside the notch */
+.n-btn {
+  height: 26px;
+  padding: 0 10px;
+  flex: none;
+  border: none;
+  border-radius: 6px;
+  background: rgba(244, 239, 226, 0.12);
+  color: var(--m-notch-ink);
+  font: 500 12px/1 var(--m-font);
+  cursor: pointer;
+  transition: background var(--m-dur-fast) var(--m-ease);
+}
+.n-btn:hover {
+  background: rgba(244, 239, 226, 0.2);
+}
+.n-btn.is-primary {
+  background: var(--notch-accent);
+  color: #1f1d1a;
+  font-weight: 600;
+}
+.n-btn.is-primary:hover {
+  filter: brightness(1.08);
+}
+.n-btn.is-round {
+  border-radius: 13px;
+}
+.n-btn.is-icon {
+  width: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: rgba(244, 239, 226, 0.7);
+}
+.n-btn.is-icon:hover {
+  background: rgba(244, 239, 226, 0.12);
+  color: var(--m-notch-ink);
+}
+.n-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--notch-accent);
+  font: 600 12.5px/18px var(--m-font);
+  cursor: pointer;
+}
+.n-link:hover {
+  text-decoration: underline;
+}
+.n-stop {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(244, 239, 226, 0.14);
+  cursor: pointer;
+}
+.n-stop span {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--m-notch-ink);
+}
+.n-stop:hover {
+  background: rgba(244, 239, 226, 0.24);
+}
+.n-ask-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 352px;
+}
+.n-ask-what {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: rgba(244, 239, 226, 0.72);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.n-finish {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+/* The finish row's buttons rise in one after another. */
+.n-finish > * {
+  animation: n-finish-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.n-finish > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.n-finish > :nth-child(3) {
+  animation-delay: 120ms;
+}
+@keyframes n-finish-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.96);
+  }
+}
+.n-btn.is-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 10px;
+}
+.n-btn.is-tool svg {
+  opacity: 0.85;
+}
+.n-btn.is-tool:active {
+  transform: scale(0.97);
+}
+.n-celebrate-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.n-sparkles {
+  position: absolute;
+  left: -11px;
+  top: -6px;
+  pointer-events: none;
+}
+
+/* Idle faces */
+.nf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.nf-pupils {
+  transition: transform 120ms linear;
+}
+.nf-watch.is-demo .nf-pupils {
+  animation: nf-look 2.4s ease-in-out infinite;
+}
+@keyframes nf-look {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translate(3px, 1.5px);
+  }
+}
+.nf-peek .nf-happy {
+  animation: n-in 200ms var(--m-ease-overshoot);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nf-peek.is-demo .nf-open {
+  animation: nf-swap-a 3s ease-in-out infinite;
+}
+.nf-peek.is-demo .nf-happy {
+  animation: nf-swap-b 3s ease-in-out infinite;
+}
+@keyframes nf-swap-a {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes nf-swap-b {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.nf-z {
+  animation: nf-z 1.8s ease-out infinite;
+  transform-box: fill-box;
+}
+.nf-z2 {
+  animation-delay: 0.9s;
+}
+@keyframes nf-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 3px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -7px);
+  }
+}
+.nf-hand {
+  display: inline-flex;
+  transform-origin: 60% 90%;
+  animation: nf-wave 1.6s ease-in-out 1;
+}
+.nf-wave.is-demo .nf-hand {
+  animation-iteration-count: infinite;
+}
+@keyframes nf-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(20deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(18deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+.nf-celebrate {
+  position: relative;
+}
+.nf-celebrate .nf-sparkles {
+  position: absolute;
+  left: -10px;
+  top: -5px;
+}
+.nf-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nf-twinkle 1.6s ease-in-out 1 both;
+}
+.is-demo .nf-tw {
+  animation-iteration-count: infinite;
+}
+.nf-tw2 {
+  animation-delay: 0.4s;
+}
+.nf-tw3 {
+  animation-delay: 0.8s;
+}
+@keyframes nf-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* Settings preview tile: a slice of dark wallpaper with a tiny notch. */
+.nf-preview {
+  position: relative;
+  display: inline-block;
+  width: 92px;
+  height: 52px;
+  flex: none;
+  border-radius: var(--m-radius-sm);
+  background: linear-gradient(160deg, #23262b 0%, #3a3630 100%);
+  overflow: hidden;
+  transition: opacity var(--m-dur-base) var(--m-ease);
+}
+.nf-preview.is-off {
+  opacity: 0.4;
+}
+.nf-preview__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  transform-origin: top center;
+  width: 92px;
+  height: 28px;
+  border-radius: 0 0 15px 15px;
+  background: var(--m-notch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reduced motion: looping decoration holds still; the notch still grows, shrinks and fades at its normal calm pace.
+   (Never shorten a looping animation to ~1ms: an infinite loop at that speed strobes.) */
+@media (prefers-reduced-motion: reduce) {
+  .notch.is-glowing,
+  .n-bars span,
+  .nf-z,
+  .nf-pupils,
+  .is-demo .nf-hand,
+  .is-demo .nf-tw {
+    animation: none !important;
+  }
+}
+
+/* Parked answers: a count on the resting notch, an accent line on the handle, and a gulp when one flies in. */
+.n-parked {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--notch-accent) 22%, transparent);
+  color: var(--notch-accent);
+  font: 600 11px/1 var(--m-font);
+  animation: n-in 240ms var(--m-ease-overshoot);
+}
+.notch.is-mini.has-parked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  transform: translateX(-50%);
+  background: var(--notch-accent);
+}
+.notch.is-gulping {
+  animation: n-gulp 520ms var(--m-ease-overshoot);
+}
+@keyframes n-gulp {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.12, 1.25);
+  }
+  60% {
+    transform: scale(0.97, 0.94);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.notch--attached.is-gulping {
+  transform-origin: top center;
+}
+
+/* Swallowing a window: the notch glows like an event horizon until it gulps. */
+.notch.is-swallowing {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--notch-accent) 50%, transparent),
+    0 0 30px 8px color-mix(in srgb, var(--notch-accent) 55%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.3);
+}

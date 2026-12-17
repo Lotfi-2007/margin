@@ -1,0 +1,66 @@
+/* The answer windows' follow-up bar (replaced in step 5). */
+.ask {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 12px;
+  padding: 6px 6px 6px 12px;
+  background: color-mix(in srgb, var(--paper) 60%, white);
+}
+
+[data-theme='blueprint'] .ask {
+  background: #0b2246;
+}
+
+.ask textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  max-height: 120px;
+  padding: 4px 0;
+  user-select: text;
+}
+
+.ask textarea::placeholder {
+  color: var(--ink-soft);
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  flex: none;
+}
+
+.icon-btn:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.icon-btn.on {
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+}
+
+.icon-btn.send {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.icon-btn.send:disabled {
+  opacity: 0.35;
+}
+

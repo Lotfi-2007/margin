@@ -1,0 +1,53 @@
+appId: app.margin.desktop
+productName: Margin
+directories:
+  output: release
+  buildResources: build
+# Package the Electron already installed by npm (same version) instead of downloading it on every build, so an
+# outage on GitHub's release server can't break the build.
+electronDist: node_modules/electron/dist
+files:
+  - out/**
+  - package.json
+  # ONNX Runtime ships every platform; Margin only needs Windows x64.
+  - "!node_modules/onnxruntime-node/bin/napi-v*/darwin/**"
+  - "!node_modules/onnxruntime-node/bin/napi-v*/linux/**"
+  - "!node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**"
+# Native code can't load from inside the asar archive.
+asarUnpack:
+  - "node_modules/onnxruntime-node/**"
+extraResources:
+  - from: resources
+    to: resources
+    filter:
+      - "**/*"
+  # The GPL asks for a copy of the license with every copy of the app.
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: THIRD-PARTY-NOTICES.md
+    to: THIRD-PARTY-NOTICES.md
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+portable:
+  artifactName: Margin-Portable-${version}.exe
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Margin
+  artifactName: Margin-Setup-${version}.exe
+  # Margin's own look instead of the default Electron installer.
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/uninstallerSidebar.bmp
+  uninstallDisplayName: Margin
+  # Offers "Run Margin" on the last page.
+  runAfterFinish: true
+  # Settings, keys and history stay unless you remove them yourself.
+  deleteAppDataOnUninstall: false

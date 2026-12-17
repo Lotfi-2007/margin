@@ -1,0 +1,208 @@
+/* The live mode bubble: the same black as the notch it hangs under, in light and dark schemes. */
+.lvb-window {
+  box-sizing: border-box;
+  max-height: 100vh;
+  padding: 4px 14px 18px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  user-select: none;
+  cursor: default;
+}
+.lvb-window::-webkit-scrollbar {
+  display: none;
+}
+.lvb {
+  --lvb-accent: #e58b68;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px 15px;
+  border-radius: 20px;
+  background: var(--m-notch);
+  color: #f4efe2;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  font: 400 15px/1.5 var(--m-font);
+  animation: lvb-in 260ms var(--m-ease);
+  transition:
+    opacity 220ms ease,
+    transform 220ms var(--m-ease);
+}
+:root[data-accent='ochre'] .lvb {
+  --lvb-accent: #e0a24c;
+}
+:root[data-accent='blue'] .lvb {
+  --lvb-accent: #8fb0de;
+}
+.lvb.is-gone {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+@keyframes lvb-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+.lvb p,
+.lvb ul,
+.lvb ol {
+  margin: 0;
+}
+.lvb ul,
+.lvb ol {
+  padding-inline-start: 20px;
+}
+
+.lvb-heard {
+  font-size: 15px;
+  color: #f4efe2;
+  overflow-wrap: anywhere;
+  transition:
+    color 200ms ease,
+    font-size 200ms ease;
+}
+/* Once there is an answer, the question steps back. */
+.lvb-heard.is-answered {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(244, 239, 226, 0.62);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lvb-dots::after {
+  content: '…';
+  color: var(--lvb-accent);
+  animation: lvb-blink 1.1s steps(2, jump-none) infinite;
+}
+@keyframes lvb-blink {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lvb-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+/* Still listening: this may change. */
+.lvb-reply.is-draft {
+  opacity: 0.66;
+}
+.lvb-reply code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(244, 239, 226, 0.12);
+  font: 400 13px/1.4 var(--m-font-mono);
+}
+.lvb-notice {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(244, 239, 226, 0.78);
+}
+
+.lvb-wait {
+  display: inline-flex;
+  gap: 5px;
+  height: 22px;
+  align-items: center;
+}
+.lvb-wait i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lvb-accent);
+  animation: lvb-hop 900ms ease-in-out infinite;
+}
+.lvb-wait i:nth-child(2) {
+  animation-delay: 120ms;
+}
+.lvb-wait i:nth-child(3) {
+  animation-delay: 240ms;
+}
+@keyframes lvb-hop {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.lvb-task {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 12px;
+  background: rgba(244, 239, 226, 0.08);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.lvb-task__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fb0de;
+  animation: lvb-pulse 1.4s ease-in-out infinite;
+}
+.lvb-task.is-paused .lvb-task__dot {
+  background: #e6b35c;
+  animation: none;
+}
+@keyframes lvb-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.lvb-task__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lvb-task button {
+  flex: none;
+  padding: 4px 11px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(244, 239, 226, 0.14);
+  color: #f4efe2;
+  font: 500 12px/18px var(--m-font);
+  cursor: pointer;
+}
+.lvb-task button:hover {
+  background: rgba(244, 239, 226, 0.24);
+}
+.lvb-task button:focus-visible {
+  outline: 2px solid var(--lvb-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lvb,
+  .lvb-dots::after,
+  .lvb-wait i,
+  .lvb-task__dot {
+    animation: none;
+  }
+  .lvb.is-gone {
+    transform: none;
+  }
+}

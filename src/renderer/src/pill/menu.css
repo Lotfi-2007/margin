@@ -1,0 +1,684 @@
+/* The notch menu (redesign step 3): inside the notch, or as a separate card. Values from ui/tokens.css. */
+.mn {
+  display: flex;
+  flex-direction: column;
+  color: var(--m-text);
+  font: var(--m-text-body);
+}
+.mn--card {
+  width: 400px;
+  border-radius: var(--m-radius-lg);
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  box-shadow: var(--m-shadow-3);
+  overflow: hidden;
+}
+.mn--notch {
+  width: 100%;
+}
+.mn--notch.m-dark {
+  --m-surface: #121110;
+  --m-hover: rgba(244, 239, 226, 0.08);
+  --m-pressed: rgba(244, 239, 226, 0.12);
+  --m-border: rgba(244, 239, 226, 0.09);
+  --m-border-strong: rgba(244, 239, 226, 0.18);
+}
+.mn--notch.m-dark .m-ask {
+  background: rgba(244, 239, 226, 0.05);
+}
+.mn--notch .m-ask.is-agent {
+  background: var(--m-accent-tint);
+}
+
+/* Sections enter one after another when the menu opens. */
+.mn > * {
+  animation: mn-in 320ms var(--m-ease) both;
+}
+.mn > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+.mn > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+.mn > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+.mn > *:nth-child(5) {
+  animation-delay: 150ms;
+}
+.mn--notch > * {
+  animation-delay: 110ms;
+}
+.mn--notch > *:nth-child(2) {
+  animation-delay: 150ms;
+}
+.mn--notch > *:nth-child(3) {
+  animation-delay: 190ms;
+}
+.mn--notch > *:nth-child(4) {
+  animation-delay: 225ms;
+}
+.mn--notch > *:nth-child(5) {
+  animation-delay: 255ms;
+}
+@keyframes mn-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.mn-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 10px;
+}
+.mn--notch .mn-ask {
+  padding-top: 2px;
+}
+.mn-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.mn-hint span {
+  flex: 1;
+}
+.mn-hint kbd {
+  font: 500 11px/1 var(--m-font);
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--m-hover);
+  color: var(--m-text-2);
+}
+.mn-error {
+  margin: 0;
+  padding: 0 4px;
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-danger);
+  animation: mn-in var(--m-dur-base) var(--m-ease);
+}
+
+.mn-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px;
+  border-top: 1px solid var(--m-border);
+}
+.mn-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 4px 8px;
+  font: 500 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.mn-title span {
+  font-weight: 400;
+}
+.mn-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--m-accent-text);
+  font: 500 12px/16px var(--m-font);
+  cursor: pointer;
+}
+.mn-link:hover {
+  text-decoration: underline;
+}
+.mn-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--m-text);
+  font: 400 13.5px/18px var(--m-font);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--m-dur-fast) var(--m-ease);
+}
+.mn-item:hover,
+.mn-item:focus-visible {
+  outline: none;
+  background: var(--m-hover);
+}
+.mn-item__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mn-item__meta {
+  font: 400 12px/1 var(--m-font);
+  color: var(--m-text-2);
+}
+.mn-starter {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--m-accent-tint);
+  color: var(--m-accent-text);
+  font: 600 12px/1 var(--m-font);
+}
+.mn-thumb {
+  width: 34px;
+  height: 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid var(--m-border);
+  background: var(--m-paper);
+  color: var(--m-text-2);
+}
+
+/* Agents */
+.mn-agent {
+  border-radius: 8px;
+  transition: background var(--m-dur-base) var(--m-ease);
+}
+.mn-agent.is-open {
+  background: var(--m-hover);
+}
+.mn-agent__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--m-text);
+  text-align: left;
+  cursor: pointer;
+}
+.mn-agent__row:hover {
+  background: var(--m-hover);
+}
+.mn-agent.is-open .mn-agent__row:hover {
+  background: transparent;
+}
+.mn-agent__icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--m-hover);
+  color: var(--m-text-2);
+}
+.mn-agent__icon.is-info {
+  background: var(--m-info-tint);
+  color: var(--m-info);
+}
+.mn-agent__icon.is-success {
+  background: var(--m-success-tint);
+  color: var(--m-success);
+}
+.mn-agent__icon.is-danger {
+  background: var(--m-danger-tint);
+  color: var(--m-danger);
+}
+.mn-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: mn-spin 0.9s linear infinite;
+}
+@keyframes mn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mn-agent__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mn-agent__title,
+.mn-agent__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mn-agent__title {
+  font: 500 13.5px/18px var(--m-font);
+}
+.mn-agent__sub {
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+/* Opening an agent slides its steps down. */
+.mn-agent__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--m-dur-base) var(--m-ease);
+}
+.mn-agent.is-open .mn-agent__more {
+  grid-template-rows: 1fr;
+}
+.mn-agent__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.mn-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 0 46px;
+}
+.mn-steps li {
+  position: relative;
+  padding: 3px 0 3px 18px;
+  font: 400 12.5px/18px var(--m-font);
+  color: var(--m-text-2);
+}
+.mn-steps li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-success);
+}
+.mn-steps li.is-now {
+  color: var(--m-text);
+}
+.mn-steps li.is-now::before {
+  background: var(--m-info);
+}
+.mn-steps li.is-denied::before,
+.mn-steps li.is-error::before {
+  background: var(--m-danger);
+}
+.mn-steps li.is-muted::before {
+  background: var(--m-border-strong);
+}
+.mn-agent__actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 10px 46px;
+}
+
+.mn-foot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--m-border);
+  background: color-mix(in srgb, var(--m-text) 2.5%, transparent);
+}
+.mn-foot button {
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m-text);
+  font: 500 12.5px/1 var(--m-font);
+  cursor: pointer;
+  transition: background var(--m-dur-fast) var(--m-ease);
+}
+.mn-foot button:hover,
+.mn-foot button:focus-visible {
+  outline: none;
+  background: var(--m-hover);
+}
+.mn-foot__hint {
+  margin-left: auto;
+  padding-right: 6px;
+  font: 400 12px/1 var(--m-font);
+  color: var(--m-text-2);
+}
+
+/* Approval and wait cards (redesign step 4): risk first, one decision at a time. */
+.mn-approvals {
+  gap: 8px;
+  padding: 10px;
+}
+.ap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--m-warning) 40%, var(--m-border));
+  background: color-mix(in srgb, var(--m-warning-tint) 70%, var(--m-surface));
+  animation: ap-in 280ms var(--m-ease-overshoot);
+  transition:
+    opacity 140ms var(--m-ease),
+    transform 140ms var(--m-ease);
+}
+.ap.is-high {
+  border-color: color-mix(in srgb, var(--m-danger) 45%, var(--m-border));
+  background: color-mix(in srgb, var(--m-danger-tint) 70%, var(--m-surface));
+}
+.ap.is-wait {
+  border-color: color-mix(in srgb, var(--m-info) 40%, var(--m-border));
+  background: color-mix(in srgb, var(--m-info-tint) 70%, var(--m-surface));
+}
+.ap.is-leaving {
+  opacity: 0;
+  transform: scale(0.97);
+}
+@keyframes ap-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+.ap-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ap-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--m-warning) 18%, transparent);
+  color: var(--m-warning);
+}
+.ap.is-high .ap-icon {
+  background: color-mix(in srgb, var(--m-danger) 18%, transparent);
+  color: var(--m-danger);
+}
+.ap-icon.is-info {
+  background: color-mix(in srgb, var(--m-info) 18%, transparent);
+  color: var(--m-info);
+}
+.ap-head {
+  flex: 1;
+  font: 500 12.5px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.ap-count {
+  font: 500 12px/1 var(--m-font);
+  color: var(--m-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.ap-what {
+  font: 600 15px/21px var(--m-font);
+  color: var(--m-text);
+  word-break: break-word;
+}
+.ap-details {
+  position: relative;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--m-text) 6%, transparent);
+}
+.ap-details pre {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: 8px 10px;
+  font: 400 11.5px/17px var(--m-font-mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--m-text);
+  user-select: text;
+}
+.ap-details.is-clipped pre {
+  max-height: 68px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.ap-more {
+  display: block;
+  padding: 0 10px 8px;
+  border: none;
+  background: none;
+  color: var(--m-accent-text);
+  font: 500 12px/16px var(--m-font);
+  cursor: pointer;
+}
+.ap-more:hover {
+  text-decoration: underline;
+}
+.ap-why {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.ap-task {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ap-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ap-spacer {
+  flex: 1;
+}
+.ap-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: mn-in var(--m-dur-base) var(--m-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn > *,
+  .ap,
+  .ap-note,
+  .mn-error {
+    animation: none;
+  }
+}
+.ap-buttons .m-icon-btn--sm {
+  width: 28px;
+  height: 28px;
+}
+
+/* Parked answers float gently in the menu; click one and it flies back out of the notch. */
+.mn-parked__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+  padding: 8px 8px 8px;
+  /* Two rows show; more scroll. */
+  max-height: 300px;
+  overflow-y: auto;
+}
+.mn-float {
+  position: relative;
+  flex: none;
+  animation: mn-bob 3.6s ease-in-out infinite;
+}
+@keyframes mn-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.4deg);
+  }
+}
+.mn-float__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  color: var(--m-text);
+  box-shadow: var(--m-shadow-2);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform var(--m-dur-base) var(--m-ease-overshoot),
+    box-shadow var(--m-dur-base) var(--m-ease);
+}
+.mn--notch.m-dark .mn-float__card {
+  background: #1c1b19;
+}
+.mn-float__card:hover,
+.mn-float__card:focus-visible {
+  outline: none;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--m-shadow-3);
+}
+.mn-float__shot {
+  display: block;
+  height: 72px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--m-paper);
+}
+.mn-float__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.mn-float__blank {
+  display: block;
+  height: 100%;
+}
+.mn-float__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 2px 2px;
+}
+.mn-float__title {
+  font: 500 12.5px/17px var(--m-font);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mn-float__role {
+  font: 400 11.5px/15px var(--m-font);
+  color: var(--m-text-2);
+}
+.mn-float__x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--m-border-strong);
+  border-radius: 50%;
+  background: var(--m-surface);
+  color: var(--m-text-2);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--m-dur-fast) var(--m-ease);
+}
+.mn-float:hover .mn-float__x,
+.mn-float__x:focus-visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-float {
+    animation: none;
+  }
+}
+
+/* Live mode in the menu. */
+.mn .mn-golive {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: 2px 16px 10px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--m-border);
+  border-radius: 12px;
+  background: none;
+  color: var(--m-text);
+  font: 500 13px/18px var(--m-font);
+  text-align: start;
+}
+button.mn-golive {
+  cursor: pointer;
+}
+button.mn-golive:hover {
+  background: var(--m-hover);
+}
+button.mn-golive:focus-visible,
+.mn-golive button:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}
+.mn-golive svg {
+  flex: none;
+  color: var(--m-accent-text);
+}
+.mn-golive__label {
+  flex: 1;
+}
+.mn-golive__keys {
+  display: inline-flex;
+  gap: 4px;
+}
+.mn-golive__keys kbd {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--m-hover);
+  color: var(--m-text-2);
+  font: 500 11px/1 var(--m-font);
+}
+.mn-golive__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-danger);
+}
+.mn-golive button {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--m-pressed);
+  color: var(--m-text);
+  font: 500 12px/18px var(--m-font);
+  cursor: pointer;
+}
+.mn-golive button:hover {
+  background: var(--m-border-strong);
+}

@@ -1,0 +1,519 @@
+/* Settings (redesign step 3). Used in the Settings window and grown out of the notch. Values from ui/tokens.css. */
+.sp {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  color: var(--m-text);
+  font: var(--m-text-body);
+  background: var(--m-bg);
+  user-select: none;
+}
+.sp--notch {
+  background: transparent;
+}
+.sp--notch.m-dark {
+  /* Inside the black notch, cards sit one step lighter than it. */
+  --m-surface: #1c1b19;
+  --m-bg: #121110;
+  --m-hover: #2a2926;
+  --m-pressed: #34322f;
+  --m-border: rgba(244, 239, 226, 0.09);
+  --m-border-strong: rgba(244, 239, 226, 0.18);
+}
+
+/* Sidebar */
+.sp-nav {
+  width: 204px;
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 10px;
+  border-right: 1px solid var(--m-border);
+  overflow-y: auto;
+}
+.sp--window .sp-nav {
+  background: var(--m-surface);
+}
+.sp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--m-border);
+  background: var(--m-bg);
+  color: var(--m-text-3);
+  transition:
+    border-color var(--m-dur-fast) var(--m-ease),
+    box-shadow var(--m-dur-fast) var(--m-ease);
+}
+.sp--notch.m-dark .sp-search {
+  background: rgba(244, 239, 226, 0.04);
+}
+.sp-search:focus-within {
+  border-color: var(--m-accent);
+  box-shadow: 0 0 0 3px var(--m-focus-ring);
+}
+.sp-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--m-text);
+  font: var(--m-text-small);
+  user-select: text;
+}
+.sp-search input::placeholder {
+  color: var(--m-text-3);
+}
+.sp-groups {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sp-group__name {
+  padding: 6px 10px 3px;
+  font: 600 11px/14px var(--m-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--m-text-3);
+}
+.sp-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--m-text-2);
+  font: 500 13px/1 var(--m-font);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--m-dur-fast) var(--m-ease);
+}
+.sp-item:hover {
+  color: var(--m-text);
+}
+.sp-item.is-current {
+  color: var(--m-text);
+  font-weight: 600;
+}
+.sp-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--m-focus-ring);
+}
+/* One highlight slides to the current section. */
+.sp-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 8px;
+  background: var(--m-hover);
+  transition:
+    transform var(--m-dur-base) var(--m-ease),
+    height var(--m-dur-base) var(--m-ease);
+}
+.sp-mark::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--m-accent);
+}
+.sp-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: sp-fade var(--m-dur-base) var(--m-ease);
+}
+.sp-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--m-text);
+  font: 500 13px/18px var(--m-font);
+  text-align: left;
+  cursor: pointer;
+}
+.sp-result:hover,
+.sp-result:focus-visible {
+  outline: none;
+  background: var(--m-hover);
+}
+.sp-result__where {
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.sp-results__empty {
+  margin: 4px 10px;
+  font: var(--m-text-small);
+  color: var(--m-text-2);
+}
+.sp-version {
+  margin-top: auto;
+  padding: 8px 10px 0;
+  font: 400 11px/14px var(--m-font);
+  color: var(--m-text-3);
+}
+
+/* Page */
+.sp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px 12px;
+}
+.sp-head__text {
+  flex: 1;
+  min-width: 0;
+}
+.sp-head h2 {
+  margin: 0;
+  font: var(--m-text-title);
+}
+.sp-head p {
+  margin: 2px 0 0;
+  font: var(--m-text-small);
+  color: var(--m-text-2);
+}
+.sp-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 22px 22px;
+}
+.sp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: sp-page-in 260ms var(--m-ease);
+}
+.sp-page > * {
+  animation: sp-page-in 300ms var(--m-ease) both;
+}
+.sp-page > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+.sp-page > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+@keyframes sp-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+  }
+}
+.sp-loading {
+  height: 120px;
+}
+
+/* Cards and rows */
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-card__title {
+  margin: 0;
+  padding: 0 2px;
+  font: 600 11.5px/16px var(--m-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--m-text-3);
+}
+.sp-card__body {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+}
+.sp-card__body > * + * {
+  border-top: 1px solid var(--m-border);
+}
+.sp-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+.sp-row.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.sp-row__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sp-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sp-row__label {
+  font: 500 13.5px/19px var(--m-font);
+}
+.sp-row__hint {
+  font: 400 12px/16px var(--m-font);
+  color: var(--m-text-2);
+}
+.sp-row__control {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-row__control .m-select {
+  min-width: 200px;
+}
+.sp-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-inline .m-select {
+  min-width: 170px;
+}
+.sp-key {
+  display: flex;
+  gap: 8px;
+  animation: sp-page-in var(--m-dur-base) var(--m-ease);
+}
+.sp-key .m-input {
+  flex: 1;
+}
+.sp-msg {
+  margin: 0;
+  padding: 0 14px 10px;
+  font: 400 12px/16px var(--m-font);
+  animation: sp-fade var(--m-dur-base) var(--m-ease);
+}
+.sp-row .sp-msg {
+  padding: 0;
+}
+.sp-msg.is-ok {
+  color: var(--m-success);
+}
+.sp-msg.is-bad {
+  color: var(--m-danger);
+}
+.sp-keys {
+  display: inline-flex;
+  gap: 4px;
+}
+.sp-keys kbd {
+  font: 500 12px/1 var(--m-font);
+  padding: 5px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--m-border-strong);
+  border-bottom-width: 2px;
+  background: var(--m-bg);
+  color: var(--m-text);
+}
+.sp-range {
+  width: 150px;
+  accent-color: var(--m-accent);
+}
+.sp-num {
+  min-width: 44px;
+  font: 500 13px/1 var(--m-font);
+  font-variant-numeric: tabular-nums;
+}
+.sp-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--m-font);
+  font-variant-numeric: tabular-nums;
+}
+.sp-progress__bar {
+  width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--m-hover);
+  overflow: hidden;
+}
+.sp-progress__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--m-accent);
+  transition: width var(--m-dur-base) var(--m-ease);
+}
+
+/* Drawing style cards and swatches */
+.sp-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sp-theme {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--m-border-strong);
+  background: var(--m-surface);
+  color: var(--m-text);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--m-dur-fast) var(--m-ease),
+    box-shadow var(--m-dur-fast) var(--m-ease),
+    transform var(--m-dur-fast) var(--m-ease);
+}
+.sp-theme:hover {
+  transform: translateY(-1px);
+}
+.sp-theme.is-selected {
+  border-color: var(--m-accent);
+  box-shadow: 0 0 0 3px var(--m-focus-ring);
+}
+.sp-theme:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--m-focus-ring);
+}
+.sp-theme__swatch {
+  display: block;
+  height: 56px;
+}
+.sp-theme__name {
+  padding: 8px 10px;
+  font: 500 12.5px/1 var(--m-font);
+  text-align: left;
+}
+.sp-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: box-shadow var(--m-dur-fast) var(--m-ease);
+}
+.sp-swatch.is-selected {
+  box-shadow:
+    0 0 0 2px var(--m-surface),
+    0 0 0 4px var(--m-text-2);
+}
+.sp-color {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Idle animation rows */
+.sp-idle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  transition: opacity var(--m-dur-base) var(--m-ease);
+}
+.sp-idle.is-off .sp-row__text {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-page,
+  .sp-page > *,
+  .sp-results,
+  .sp-key,
+  .sp-msg {
+    animation: none;
+  }
+}
+
+/* The Settings window fills its native frame. */
+.mgr-window {
+  height: 100vh;
+  background: var(--m-bg);
+}
+.sp--window {
+  animation: sp-fade 220ms var(--m-ease);
+}
+.sp-row.is-stacked > .sp-row__control {
+  display: block;
+}
+
+/* App icon picker: three tiles; the chosen one lifts slightly with an accent ring. */
+.sp-appicons {
+  display: flex;
+  gap: 10px;
+}
+.sp-appicon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 10px;
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius-md);
+  background: var(--m-surface);
+  color: var(--m-text-2);
+  font: var(--m-text-caption);
+  cursor: pointer;
+  transition: border-color var(--m-dur-fast) var(--m-ease), box-shadow var(--m-dur-base) var(--m-ease), transform var(--m-dur-slow) var(--m-ease-overshoot);
+}
+.sp-appicon:hover {
+  border-color: var(--m-border-strong);
+}
+.sp-appicon svg {
+  transition: transform var(--m-dur-slow) var(--m-ease-overshoot);
+}
+.sp-appicon.is-selected {
+  border-color: var(--m-accent);
+  color: var(--m-text);
+  box-shadow: 0 0 0 3px var(--m-focus-ring);
+  transform: translateY(-2px);
+}
+.sp-appicon.is-selected svg {
+  transform: scale(1.06);
+}

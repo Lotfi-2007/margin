@@ -1,0 +1,220 @@
+/*
+ * Margin design tokens (step 1 of the UI redesign).
+ * Chrome only: windows, controls, menus. Drawings keep their canvas styles (theme/themes.ts) and the Caveat hand.
+ * <html data-scheme="light|dark" data-accent="terracotta|ochre|blue"> is set by useChrome().
+ */
+:root {
+  /* type */
+  --m-font: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --m-font-mono: 'JetBrains Mono', Consolas, monospace;
+  --m-font-hand: 'Caveat', 'Aref Ruqaa', 'Segoe Print', cursive;
+  --m-text-display: 600 28px/34px var(--m-font);
+  --m-text-title: 600 20px/28px var(--m-font);
+  --m-text-heading: 500 16px/24px var(--m-font);
+  --m-text-body: 400 14px/20px var(--m-font);
+  --m-text-small: 400 13px/18px var(--m-font);
+  --m-text-caption: 500 12px/16px var(--m-font);
+
+  /* spacing (4px grid) */
+  --m-space-1: 4px;
+  --m-space-2: 8px;
+  --m-space-3: 12px;
+  --m-space-4: 16px;
+  --m-space-5: 20px;
+  --m-space-6: 24px;
+  --m-space-8: 32px;
+  --m-space-10: 40px;
+  --m-space-12: 48px;
+
+  /* radius */
+  --m-radius-xs: 4px;
+  --m-radius-sm: 6px;
+  --m-radius-md: 10px;
+  --m-radius-lg: 14px;
+  --m-radius-full: 999px;
+
+  /* control heights */
+  --m-control-sm: 28px;
+  --m-control-md: 32px;
+  --m-control-lg: 40px;
+
+  /* motion */
+  --m-dur-fast: 120ms;
+  --m-dur-base: 200ms;
+  --m-dur-slow: 320ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* light scheme (default) */
+  --m-bg: #f7f5f1;
+  --m-surface: #ffffff;
+  --m-hover: #f1eee8;
+  --m-pressed: #e9e5dd;
+  --m-notch: #121110;
+  --m-notch-ink: #f4efe2;
+  --m-text: #1f1d1a;
+  --m-text-2: #5f5a51;
+  --m-text-3: #736c61;
+  --m-border: #e3ded4;
+  --m-border-strong: #cfc8bb;
+  --m-paper: #fbf8f0;
+  --m-success: #2f7d4f;
+  --m-success-tint: #e8f3ec;
+  --m-warning: #9a5a0c;
+  --m-warning-tint: #fbf1df;
+  --m-danger: #b3261e;
+  --m-danger-hover: #9a1f18;
+  --m-danger-tint: #fbe9e7;
+  --m-info: #3d5f8f;
+  --m-info-tint: #edf1f7;
+  --m-tooltip-bg: #1f1d1a;
+  --m-tooltip-ink: #f7f5f1;
+  --m-knob: #ffffff;
+  --m-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --m-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --m-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  /* accent: terracotta (light) */
+  --m-accent: #a8492a;
+  --m-accent-hover: #923d22;
+  --m-accent-pressed: #7e341d;
+  --m-on-accent: #ffffff;
+  --m-accent-text: #a8492a;
+  --m-accent-tint: #faebe4;
+  --m-accent-tint-border: #e9c3b4;
+  --m-focus-ring: rgba(168, 73, 42, 0.32);
+
+}
+
+:root[data-scheme='dark'],
+.m-dark {
+  --m-bg: #1a1917;
+  --m-surface: #232220;
+  --m-hover: #2b2a27;
+  --m-pressed: #34322f;
+  --m-text: #f1ece2;
+  --m-text-2: #aba59a;
+  --m-text-3: #938c80;
+  --m-border: #3a3733;
+  --m-border-strong: #4d4a44;
+  --m-paper: #22211e;
+  --m-success: #6bc28e;
+  --m-success-tint: #1c2b22;
+  --m-warning: #e6b35c;
+  --m-warning-tint: #33291b;
+  --m-danger: #f2867e;
+  --m-danger-hover: #f59c95;
+  --m-danger-tint: #3a1f1d;
+  --m-info: #8fb0de;
+  --m-info-tint: #1f2733;
+  --m-tooltip-bg: #f1ece2;
+  --m-tooltip-ink: #1a1917;
+  --m-knob: #1f1d1a;
+  --m-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --m-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --m-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --m-accent: #e58b68;
+  --m-accent-hover: #ec9c7c;
+  --m-accent-pressed: #d97a56;
+  --m-on-accent: #1f1d1a;
+  --m-accent-text: #e58b68;
+  --m-accent-tint: #35231c;
+  --m-accent-tint-border: #5e3a2d;
+  --m-focus-ring: rgba(229, 139, 104, 0.34);
+
+}
+
+/* Native controls follow the scheme only inside redesigned surfaces, so older windows don't half-switch to dark. */
+:where(.m-window, .m-menu, .m-ask, .m-toast) {
+  color-scheme: light;
+}
+:root[data-scheme='dark'] :where(.m-window, .m-menu, .m-ask, .m-toast),
+.m-dark :where(.m-window, .m-menu, .m-ask, .m-toast, input, select, textarea) {
+  color-scheme: dark;
+}
+
+/* Terracotta inside a forced-dark scope even when the page is light (repeat the dark accent after the light presets). */
+:root:not([data-accent='ochre']):not([data-accent='blue']) .m-dark {
+  --m-accent: #e58b68;
+  --m-accent-hover: #ec9c7c;
+  --m-accent-pressed: #d97a56;
+  --m-on-accent: #1f1d1a;
+  --m-accent-text: #e58b68;
+  --m-accent-tint: #35231c;
+  --m-accent-tint-border: #5e3a2d;
+  --m-focus-ring: rgba(229, 139, 104, 0.34);
+}
+
+/* Pencil Ochre */
+:root[data-accent='ochre'] {
+  --m-accent: #e0a24c;
+  --m-accent-hover: #d6943a;
+  --m-accent-pressed: #c4842d;
+  --m-on-accent: #1f1d1a;
+  --m-accent-text: #9a5a0c;
+  --m-accent-tint: #fbf1df;
+  --m-accent-tint-border: #ebcb97;
+  --m-focus-ring: rgba(224, 162, 76, 0.38);
+}
+:root[data-accent='ochre'][data-scheme='dark'],
+:root[data-accent='ochre'] .m-dark {
+  --m-accent: #e0a24c;
+  --m-accent-hover: #e9b15f;
+  --m-accent-pressed: #d6943a;
+  --m-on-accent: #1f1d1a;
+  --m-accent-text: #e0a24c;
+  --m-accent-tint: #33291b;
+  --m-accent-tint-border: #5a4626;
+  --m-focus-ring: rgba(224, 162, 76, 0.32);
+}
+
+/* Fountain-pen Blue */
+:root[data-accent='blue'] {
+  --m-accent: #3d5f8f;
+  --m-accent-hover: #34527c;
+  --m-accent-pressed: #2c4569;
+  --m-on-accent: #ffffff;
+  --m-accent-text: #3d5f8f;
+  --m-accent-tint: #edf1f7;
+  --m-accent-tint-border: #c5d2e5;
+  --m-focus-ring: rgba(61, 95, 143, 0.28);
+}
+:root[data-accent='blue'][data-scheme='dark'],
+:root[data-accent='blue'] .m-dark {
+  --m-accent: #8fb0de;
+  --m-accent-hover: #a2bfe6;
+  --m-accent-pressed: #7d9fd0;
+  --m-on-accent: #1f1d1a;
+  --m-accent-text: #8fb0de;
+  --m-accent-tint: #1f2733;
+  --m-accent-tint-border: #34445c;
+  --m-focus-ring: rgba(143, 176, 222, 0.32);
+}
+
+/* Custom scrollbars everywhere: no native arrow buttons. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--m-border-strong);
+  border-radius: var(--m-radius-full);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--m-text-3);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Reduced motion keeps these durations: Margin's transitions are short fades and resizes, so they stay calm rather
+   than instant. Looping decoration is stopped where it is defined (notch.css, onboarding.css). */

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+release/
+.env
+.env.*
+!.env.example
+*.log
+.superpowers/
+.DS_Store
+Thumbs.db
+
+# Supertonic 3 TTS model (~400 MB, too big for git): node scripts/fetch-tts.cjs
+resources/tts/
